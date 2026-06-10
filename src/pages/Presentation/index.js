@@ -91,9 +91,25 @@ function Presentation() {
         <Container sx={{ position: "relative", zIndex: 2 }}>
           <Grid container item xs={12} lg={7} justifyContent="center" mx="auto">
             <MKTypography
+              variant="button"
+              color="white"
+              textAlign="center"
+              mb={2}
+              sx={({ borders, palette: { white }, functions: { rgba } }) => ({
+                display: "inline-flex",
+                px: 2,
+                py: 0.5,
+                borderRadius: borders.borderRadius.md,
+                border: `1px solid ${rgba(white.main, 0.35)}`,
+              })}
+            >
+              <Icon sx={{ fontSize: "1rem", mr: 1 }}>rocket_launch</Icon>
+              Built for modern product teams
+            </MKTypography>
+            <MKTypography
               variant="h1"
               color="white"
-              mt={-6}
+              mt={-3}
               mb={1}
               sx={({ breakpoints, typography: { size } }) => ({
                 [breakpoints.down("md")]: {
@@ -103,24 +119,6 @@ function Presentation() {
             >
               MK2 React
             </MKTypography>
-            <MKBox display="inline-flex" alignItems="center" justifyContent="center" mt={1} mb={2}>
-              <MKBox
-                display="inline-flex"
-                alignItems="center"
-                justifyContent="center"
-                width="2rem"
-                height="2rem"
-                borderRadius="50%"
-                sx={({ palette: { info } }) => ({
-                  background: `linear-gradient(135deg, ${info.main}, ${info.light})`,
-                })}
-              >
-                <Icon sx={{ color: "white", fontSize: "1rem" }}>bolt</Icon>
-              </MKBox>
-              <MKTypography variant="button" color="white" ml={1} fontWeight="medium">
-                Powerful React UI Kit
-              </MKTypography>
-            </MKBox>
             <MKTypography
               variant="h5"
               color="white"
@@ -129,7 +127,7 @@ function Presentation() {
               mt={1}
               mb={2}
             >
-              Material Kit 2 React UI Kit for modern web apps.
+              A high-performance UI kit for ambitious teams who want polished React apps fast.
             </MKTypography>
             <MKTypography
               variant="body1"
@@ -141,6 +139,31 @@ function Presentation() {
               Free & Open Source Web UI Kit built over ReactJS &amp; MUI. Join over 1.6 million
               developers around the world.
             </MKTypography>
+            <MKBox display="flex" justifyContent="center" flexWrap="wrap" gap={1} mt={4}>
+              {[
+                { icon: "design_services", label: "Design-first" },
+                { icon: "bolt", label: "Performance" },
+                { icon: "devices", label: "Responsive" },
+              ].map(({ icon, label }) => (
+                <MKBox
+                  key={label}
+                  display="inline-flex"
+                  alignItems="center"
+                  px={2}
+                  py={1}
+                  borderRadius="xl"
+                  sx={({ palette: { white }, functions: { rgba } }) => ({
+                    border: `1px solid ${rgba(white.main, 0.25)}`,
+                    backgroundColor: rgba(white.main, 0.1),
+                  })}
+                >
+                  <Icon sx={{ color: "white", fontSize: "1rem", mr: 1 }}>{icon}</Icon>
+                  <MKTypography variant="button" color="white">
+                    {label}
+                  </MKTypography>
+                </MKBox>
+              ))}
+            </MKBox>
             <Grid container spacing={2} justifyContent="center" mt={3}>
               <Grid item>
                 <MKButton
@@ -182,6 +205,31 @@ function Presentation() {
                       minHeight: "140px",
                     })}
                   >
+                    <MKBox display="flex" alignItems="center" mb={2}>
+                      <MKBox
+                        display="inline-flex"
+                        alignItems="center"
+                        justifyContent="center"
+                        width="2.25rem"
+                        height="2.25rem"
+                        borderRadius="50%"
+                        mr={1.5}
+                        sx={({ palette: { info } }) => ({
+                          background: `linear-gradient(135deg, ${info.main}, ${info.light})`,
+                        })}
+                      >
+                        <Icon sx={{ color: "white", fontSize: "1rem" }}>
+                          {label === "Prebuilt UI blocks"
+                            ? "widgets"
+                            : label === "Faster prototyping"
+                            ? "speed"
+                            : "thumb_up"}
+                        </Icon>
+                      </MKBox>
+                      <MKTypography variant="button" color="white">
+                        {label}
+                      </MKTypography>
+                    </MKBox>
                     <MKTypography variant="h3" color="white" fontWeight="bold" mb={1}>
                       {value}
                     </MKTypography>
