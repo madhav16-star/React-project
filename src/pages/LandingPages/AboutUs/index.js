@@ -60,23 +60,26 @@ function AboutUs() {
         sx={({ functions: { linearGradient, rgba }, palette: { gradients } }) => ({
           position: "relative",
           overflow: "hidden",
-          backgroundImage: `${linearGradient(rgba(gradients.dark.main, 0.6), rgba(gradients.dark.state, 0.6))}, url(${bgImage})`,
+          backgroundImage: `${linearGradient(
+            rgba(gradients.dark.main, 0.6),
+            rgba(gradients.dark.state, 0.6)
+          )}, url(${bgImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           display: "grid",
           placeItems: "center",
-          '&:before': {
+          "&:before": {
             content: '""',
-            position: 'absolute',
+            position: "absolute",
             inset: 0,
-            background: 'linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.5))',
+            background: "linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.5))",
             zIndex: 1,
-            animation: 'fade 10s ease-in-out infinite',
+            animation: "fade 10s ease-in-out infinite",
           },
-          '@keyframes fade': {
-            '0%': { opacity: 0.85 },
-            '50%': { opacity: 0.7 },
-            '100%': { opacity: 0.85 },
+          "@keyframes fade": {
+            "0%": { opacity: 0.85 },
+            "50%": { opacity: 0.7 },
+            "100%": { opacity: 0.85 },
           },
         })}
       >

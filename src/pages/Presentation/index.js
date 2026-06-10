@@ -63,7 +63,7 @@ function Presentation() {
       <MKBox
         minHeight="80vh"
         width="100%"
-        sx={({ palette }) => ({
+        sx={{
           position: "relative",
           overflow: "hidden",
           backgroundImage: `url(${bgImage})`,
@@ -71,21 +71,21 @@ function Presentation() {
           backgroundPosition: "top",
           display: "grid",
           placeItems: "center",
-          '&:before': {
+          "&:before": {
             content: '""',
-            position: 'absolute',
+            position: "absolute",
             inset: 0,
-            background: 'linear-gradient(120deg, rgba(47, 84, 235, 0.28), rgba(0,0,0,0.28))',
-            mixBlendMode: 'overlay',
+            background: "linear-gradient(120deg, rgba(47, 84, 235, 0.28), rgba(0,0,0,0.28))",
+            mixBlendMode: "overlay",
             zIndex: 1,
-            animation: 'shift 12s ease-in-out infinite',
+            animation: "shift 12s ease-in-out infinite",
           },
-          '@keyframes shift': {
-            '0%': { transform: 'translateX(-10%) scale(1.02)' },
-            '50%': { transform: 'translateX(6%) scale(1.03)' },
-            '100%': { transform: 'translateX(-10%) scale(1.02)' },
+          "@keyframes shift": {
+            "0%": { transform: "translateX(-10%) scale(1.02)" },
+            "50%": { transform: "translateX(6%) scale(1.03)" },
+            "100%": { transform: "translateX(-10%) scale(1.02)" },
           },
-        })}
+        }}
       >
         <Container sx={{ position: "relative", zIndex: 2 }}>
           <Grid container item xs={12} lg={7} justifyContent="center" mx="auto">
@@ -135,6 +135,33 @@ function Presentation() {
                   View Components
                 </MKButton>
               </Grid>
+            </Grid>
+            <Grid container spacing={2} justifyContent="center" mt={6}>
+              {[
+                { value: "320+", label: "Prebuilt UI blocks" },
+                { value: "12x", label: "Faster prototyping" },
+                { value: "98%", label: "Developer satisfaction" },
+              ].map(({ value, label }) => (
+                <Grid item xs={12} md={4} key={label}>
+                  <MKBox
+                    p={3}
+                    borderRadius="xl"
+                    sx={({ palette }) => ({
+                      background: "rgba(255,255,255,0.14)",
+                      border: `1px solid ${palette.white.main}`,
+                      backdropFilter: "blur(16px)",
+                      minHeight: "140px",
+                    })}
+                  >
+                    <MKTypography variant="h3" color="white" fontWeight="bold" mb={1}>
+                      {value}
+                    </MKTypography>
+                    <MKTypography variant="body2" color="white" opacity={0.85}>
+                      {label}
+                    </MKTypography>
+                  </MKBox>
+                </Grid>
+              ))}
             </Grid>
           </Grid>
         </Container>

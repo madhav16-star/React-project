@@ -36,7 +36,7 @@ function Information() {
                   <DefaultInfoCard
                     icon="public"
                     title="Fully integrated"
-                    description="We get insulted by others, lose trust for those We get back freezes"
+                    description="A unified system of components and templates designed to keep every page consistent and delightful."
                   />
                 </MKBox>
               </Grid>
@@ -44,8 +44,8 @@ function Information() {
                 <MKBox mb={5}>
                   <DefaultInfoCard
                     icon="payments"
-                    title="Payments functionality"
-                    description="We get insulted by others, lose trust for those We get back freezes"
+                    title="Payments-ready"
+                    description="Secure, beautiful components for pricing, billing, and checkout flows that feel premium."
                   />
                 </MKBox>
               </Grid>
@@ -53,8 +53,8 @@ function Information() {
                 <MKBox mb={{ xs: 5, md: 0 }}>
                   <DefaultInfoCard
                     icon="apps"
-                    title="Prebuilt components"
-                    description="We get insulted by others, lose trust for those We get back freezes"
+                    title="Built for teams"
+                    description="Prebuilt layouts help your team launch faster and maintain a polished design system."
                   />
                 </MKBox>
               </Grid>
@@ -62,8 +62,8 @@ function Information() {
                 <MKBox mb={{ xs: 5, md: 0 }}>
                   <DefaultInfoCard
                     icon="3p"
-                    title="Improved platform"
-                    description="We get insulted by others, lose trust for those We get back freezes"
+                    title="Flexible platform"
+                    description="Use the theme, components, and utilities across React apps with minimal setup."
                   />
                 </MKBox>
               </Grid>
@@ -72,13 +72,13 @@ function Information() {
           <Grid item xs={12} lg={4} sx={{ ml: "auto", mt: { xs: 3, lg: 0 } }}>
             <CenteredBlogCard
               image="https://images.unsplash.com/photo-1544717302-de2939b7ef71?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
-              title="Get insights on Search"
-              description="Website visitors today demand a frictionless user expericence — especially when using search. Because of the hight standards."
+              title="Insights for modern teams"
+              description="Create elegant, responsive experiences without writing styles from scratch. Build faster, ship sooner."
               action={{
                 type: "internal",
-                route: "pages/company/about-us",
+                route: "/pages/landing-pages/about-us",
                 color: "info",
-                label: "find out more",
+                label: "explore more",
               }}
             />
           </Grid>
