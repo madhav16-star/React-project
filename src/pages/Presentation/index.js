@@ -104,7 +104,7 @@ function Presentation() {
               })}
             >
               <Icon sx={{ fontSize: "1rem", mr: 1 }}>rocket_launch</Icon>
-              Built for modern product teams
+              MK2 React
             </MKTypography>
             <MKTypography
               variant="h1"
