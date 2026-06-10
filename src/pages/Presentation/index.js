@@ -17,6 +17,7 @@ Coded by www.creative-tim.com
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
+import Icon from "@mui/material/Icon";
 
 // Material Kit 2 React components
 import MKBox from "components/MKBox";
@@ -100,7 +101,35 @@ function Presentation() {
                 },
               })}
             >
-              Material Kit 2 React{" "}
+              MK2 React
+            </MKTypography>
+            <MKBox display="inline-flex" alignItems="center" justifyContent="center" mt={1} mb={2}>
+              <MKBox
+                display="inline-flex"
+                alignItems="center"
+                justifyContent="center"
+                width="2rem"
+                height="2rem"
+                borderRadius="50%"
+                sx={({ palette: { info } }) => ({
+                  background: `linear-gradient(135deg, ${info.main}, ${info.light})`,
+                })}
+              >
+                <Icon sx={{ color: "white", fontSize: "1rem" }}>bolt</Icon>
+              </MKBox>
+              <MKTypography variant="button" color="white" ml={1} fontWeight="medium">
+                Powerful React UI Kit
+              </MKTypography>
+            </MKBox>
+            <MKTypography
+              variant="h5"
+              color="white"
+              textAlign="center"
+              px={{ xs: 6, lg: 12 }}
+              mt={1}
+              mb={2}
+            >
+              Material Kit 2 React UI Kit for modern web apps.
             </MKTypography>
             <MKTypography
               variant="body1"

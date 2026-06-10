@@ -17,6 +17,7 @@ Coded by www.creative-tim.com
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
+import Icon from "@mui/material/Icon";
 
 // Material Kit 2 React components
 import MKBox from "components/MKBox";
@@ -94,6 +95,25 @@ function AboutUs() {
             flexDirection="column"
             sx={{ mx: "auto", textAlign: "center" }}
           >
+            <MKBox display="flex" justifyContent="center" alignItems="center" mb={3}>
+              <MKBox
+                display="inline-flex"
+                alignItems="center"
+                justifyContent="center"
+                width="2rem"
+                height="2rem"
+                borderRadius="50%"
+                mr={1}
+                sx={({ palette: { gradients } }) => ({
+                  background: `linear-gradient(135deg, ${gradients.info.main}, ${gradients.info.state})`,
+                })}
+              >
+                <Icon sx={{ color: "white", fontSize: "1rem" }}>star</Icon>
+              </MKBox>
+              <MKTypography variant="button" color="white" fontWeight="bold">
+                MK2 Studio
+              </MKTypography>
+            </MKBox>
             <MKTypography
               variant="h1"
               color="white"
