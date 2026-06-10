@@ -22,6 +22,7 @@ import Card from "@mui/material/Card";
 import MKBox from "components/MKBox";
 import MKTypography from "components/MKTypography";
 import MKSocialButton from "components/MKSocialButton";
+import MKButton from "components/MKButton";
 
 // Material Kit 2 React examples
 import DefaultNavbar from "examples/Navbars/DefaultNavbar";
@@ -60,17 +61,33 @@ function Presentation() {
         sticky
       />
       <MKBox
-        minHeight="75vh"
+        minHeight="80vh"
         width="100%"
-        sx={{
+        sx={({ palette }) => ({
+          position: "relative",
+          overflow: "hidden",
           backgroundImage: `url(${bgImage})`,
           backgroundSize: "cover",
           backgroundPosition: "top",
           display: "grid",
           placeItems: "center",
-        }}
+          '&:before': {
+            content: '""',
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(120deg, rgba(47, 84, 235, 0.28), rgba(0,0,0,0.28))',
+            mixBlendMode: 'overlay',
+            zIndex: 1,
+            animation: 'shift 12s ease-in-out infinite',
+          },
+          '@keyframes shift': {
+            '0%': { transform: 'translateX(-10%) scale(1.02)' },
+            '50%': { transform: 'translateX(6%) scale(1.03)' },
+            '100%': { transform: 'translateX(-10%) scale(1.02)' },
+          },
+        })}
       >
-        <Container>
+        <Container sx={{ position: "relative", zIndex: 2 }}>
           <Grid container item xs={12} lg={7} justifyContent="center" mx="auto">
             <MKTypography
               variant="h1"
@@ -95,6 +112,30 @@ function Presentation() {
               Free & Open Source Web UI Kit built over ReactJS &amp; MUI. Join over 1.6 million
               developers around the world.
             </MKTypography>
+            <Grid container spacing={2} justifyContent="center" mt={3}>
+              <Grid item>
+                <MKButton
+                  component="a"
+                  href="/presentation"
+                  variant="gradient"
+                  color="info"
+                  size="large"
+                >
+                  Get Started
+                </MKButton>
+              </Grid>
+              <Grid item>
+                <MKButton
+                  component="a"
+                  href="/presentation"
+                  variant="outlined"
+                  color="white"
+                  size="large"
+                >
+                  View Components
+                </MKButton>
+              </Grid>
+            </Grid>
           </Grid>
         </Container>
       </MKBox>

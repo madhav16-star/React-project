@@ -55,21 +55,32 @@ function AboutUs() {
         light
       />
       <MKBox
-        minHeight="75vh"
+        minHeight="80vh"
         width="100%"
-        sx={{
-          backgroundImage: ({ functions: { linearGradient, rgba }, palette: { gradients } }) =>
-            `${linearGradient(
-              rgba(gradients.dark.main, 0.6),
-              rgba(gradients.dark.state, 0.6)
-            )}, url(${bgImage})`,
+        sx={({ functions: { linearGradient, rgba }, palette: { gradients } }) => ({
+          position: "relative",
+          overflow: "hidden",
+          backgroundImage: `${linearGradient(rgba(gradients.dark.main, 0.6), rgba(gradients.dark.state, 0.6))}, url(${bgImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           display: "grid",
           placeItems: "center",
-        }}
+          '&:before': {
+            content: '""',
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.5))',
+            zIndex: 1,
+            animation: 'fade 10s ease-in-out infinite',
+          },
+          '@keyframes fade': {
+            '0%': { opacity: 0.85 },
+            '50%': { opacity: 0.7 },
+            '100%': { opacity: 0.85 },
+          },
+        })}
       >
-        <Container>
+        <Container sx={{ position: "relative", zIndex: 2 }}>
           <Grid
             container
             item
@@ -95,9 +106,18 @@ function AboutUs() {
               We&apos;re constantly trying to express ourselves and actualize our dreams. If you
               have the opportunity to play this game
             </MKTypography>
-            <MKButton color="default" sx={{ color: ({ palette: { dark } }) => dark.main }}>
-              create account
-            </MKButton>
+            <Grid container spacing={2} justifyContent="center" alignItems="center">
+              <Grid item>
+                <MKButton variant="gradient" color="info" size="large">
+                  Create Account
+                </MKButton>
+              </Grid>
+              <Grid item>
+                <MKButton variant="outlined" color="white" size="large">
+                  Learn More
+                </MKButton>
+              </Grid>
+            </Grid>
             <MKTypography variant="h6" color="white" mt={8} mb={1}>
               Find us on
             </MKTypography>
