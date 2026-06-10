@@ -120,16 +120,6 @@ function Presentation() {
               MK2 React
             </MKTypography>
             <MKTypography
-              variant="h5"
-              color="white"
-              textAlign="center"
-              px={{ xs: 6, lg: 12 }}
-              mt={1}
-              mb={2}
-            >
-              A high-performance UI kit for ambitious teams who want polished React apps fast.
-            </MKTypography>
-            <MKTypography
               variant="body1"
               color="white"
               textAlign="center"
