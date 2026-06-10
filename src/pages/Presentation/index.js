@@ -178,58 +178,6 @@ function Presentation() {
                 </MKButton>
               </Grid>
             </Grid>
-            <Grid container spacing={2} justifyContent="center" mt={6}>
-              {[
-                { value: "320+", label: "Prebuilt UI blocks" },
-                { value: "12x", label: "Faster prototyping" },
-                { value: "98%", label: "Developer satisfaction" },
-              ].map(({ value, label }) => (
-                <Grid item xs={12} md={4} key={label}>
-                  <MKBox
-                    p={3}
-                    borderRadius="xl"
-                    sx={({ palette }) => ({
-                      background: "rgba(255,255,255,0.14)",
-                      border: `1px solid ${palette.white.main}`,
-                      backdropFilter: "blur(16px)",
-                      minHeight: "140px",
-                    })}
-                  >
-                    <MKBox display="flex" alignItems="center" mb={2}>
-                      <MKBox
-                        display="inline-flex"
-                        alignItems="center"
-                        justifyContent="center"
-                        width="2.25rem"
-                        height="2.25rem"
-                        borderRadius="50%"
-                        mr={1.5}
-                        sx={({ palette: { info } }) => ({
-                          background: `linear-gradient(135deg, ${info.main}, ${info.light})`,
-                        })}
-                      >
-                        <Icon sx={{ color: "white", fontSize: "1rem" }}>
-                          {label === "Prebuilt UI blocks"
-                            ? "widgets"
-                            : label === "Faster prototyping"
-                            ? "speed"
-                            : "thumb_up"}
-                        </Icon>
-                      </MKBox>
-                      <MKTypography variant="button" color="white">
-                        {label}
-                      </MKTypography>
-                    </MKBox>
-                    <MKTypography variant="h3" color="white" fontWeight="bold" mb={1}>
-                      {value}
-                    </MKTypography>
-                    <MKTypography variant="body2" color="white" opacity={0.85}>
-                      {label}
-                    </MKTypography>
-                  </MKBox>
-                </Grid>
-              ))}
-            </Grid>
           </Grid>
         </Container>
       </MKBox>
